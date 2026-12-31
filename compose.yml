@@ -1,0 +1,18 @@
+# Mesmo ambiente do CI. A versão da imagem deve ser igual à do @playwright/test.
+services:
+  visual:
+    image: mcr.microsoft.com/playwright:v1.58.2-jammy
+    ipc: host
+    init: true
+    working_dir: /work
+    volumes:
+      - .:/work
+      # Dependências do Linux separadas das instaladas na sua máquina.
+      - node_modules:/work/node_modules
+    environment:
+      CI: "true"
+      HOME: /root
+    command: sh -c "npm ci --no-audit --no-fund && npx playwright test $$PW_ARGS"
+
+volumes:
+  node_modules:
